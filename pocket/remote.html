@@ -1,0 +1,16 @@
+<!doctype html>
+<html dir="rtl" lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101013"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src https://ewpsvmajjezdomszoivt.supabase.co; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>RYLTO • ريموت</title><link rel="stylesheet" href="app.css"></head>
+<body class="remote"><main>
+<header><img alt="" src="icon-192.png" width="40" height="40"><b>RYLTO</b></header>
+<p id="message" class="center">نربطك بالكمبيوتر…</p>
+<output id="caption" aria-live="polite"></output>
+<div class="grid"><button id="go" class="wide gold" disabled>شغّل الترجمة</button><button id="pause" disabled>إيقاف مؤقت</button><button id="smaller" disabled>صغّر الخط</button><button id="bigger" disabled>كبّر الخط</button></div>
+<h3>اللهجة</h3><div class="grid"><button data-d="saudi" disabled>سعودي</button><button data-d="gulf" disabled>خليجي</button><button data-d="fusha" disabled>فصحى</button></div>
+<h3>جوالك</h3><div class="grid"><button id="dub" disabled>الدبلجة بالكمبيوتر</button><button id="size">خط الجوال</button><button id="speak">اقرأ هنا</button><button id="replay" class="wide">آخر الكلام</button><button id="leave" class="wide">انسَ هالكمبيوتر</button></div>
+<p id="past" hidden></p>
+<a href="index.html">رجوع لـ RYLTO</a>
+</main><script src="remote.js"></script></body></html>

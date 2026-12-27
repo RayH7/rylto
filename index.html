@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RYLTO | ألعابك وأفلامك بالسعودي</title>
+<meta name="description" content="RYLTO يترجم ألعابك وأفلامك وأي نص على شاشتك للسعودي وأنت تلعب أو تتفرج. مجاني للكمبيوتر وأندرويد والآيفون والشاشات.">
+<meta property="og:title" content="RYLTO | ألعابك وأفلامك بالسعودي">
+<meta property="og:description" content="يترجم كلام اللعبة والفلم وأي نص على شاشتك للسعودي. مجاني، وكل جهاز يشتغل لحاله.">
+<meta property="og:image" content="https://rayh7.github.io/rylto/rylto.png">
+<meta name="theme-color" content="#101013">
+<link rel="icon" href="favicon.png">
+<style>
+@font-face{font-family:"Reem Kufi";font-weight:600;font-display:swap;src:url(fonts/reem-kufi-arabic-600-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Reem Kufi";font-weight:600;font-display:swap;src:url(fonts/reem-kufi-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+:root{--night:#101013;--card:#17171b;--card2:#1f1f24;--line:#ffffff1c;--line2:#ffffff30;--gold:#efca89;--gold2:#d6a453;--bone:#fbf9f4;--quiet:#bdbab4;--display:"Reem Kufi",system-ui,sans-serif;--body:"IBM Plex Sans Arabic",system-ui,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:radial-gradient(ellipse 60% 480px at 28% 260px,#33271566,transparent),var(--night);color:var(--bone);font:400 1.0625rem/1.75 var(--body);-webkit-font-smoothing:antialiased}
+a{color:var(--gold)}button,input,textarea{font:inherit;color:inherit}
+:is(a,button,input,summary):focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:24px}
+section.wrap{padding-block:88px 0}
+h1,h2,h3{font-family:var(--display);font-weight:600;margin:0}
+h2{font-size:clamp(1.7rem,3.4vw,2.3rem);line-height:1.4}
+.sub{color:var(--quiet);margin:6px 0 32px;max-width:60ch}
+.top{display:flex;align-items:center;justify-content:space-between;padding-block:18px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--bone);font:700 .95rem Arial,sans-serif;letter-spacing:3px}.brand img{width:38px;height:38px}
+.top nav{display:flex;gap:24px;align-items:center}.top nav a{color:var(--quiet);text-decoration:none;font-size:.95rem}.top nav a:hover{color:var(--bone)}
+.lang{background:none;border:1px solid var(--line);color:var(--quiet);border-radius:999px;padding:6px 14px;font-size:.85rem;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:12px;padding:10px 26px;font-weight:600;text-decoration:none;cursor:pointer;border:1px solid transparent}
+.btn.primary{background:linear-gradient(105deg,var(--gold2),#ffe0a7);color:#20180b}.btn.primary:hover{filter:brightness(1.07)}
+.btn.ghost{background:none;color:var(--bone);border-color:var(--line2)}.btn.ghost:hover{border-color:var(--gold)}
+.notice{background:#7a5423;text-align:center;padding:10px 16px;font-size:.95rem}
+
+/* أول الصفحة: مشهد لعبة يتحول عربي */
+.hero{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center;padding-block:64px 0}
+.hero h1{font-size:clamp(2.1rem,4.7vw,3.4rem);line-height:1.45}.hero h1 span{color:var(--gold)}
+.hero .lead{color:var(--quiet);font-size:1.15rem;max-width:38ch;margin:16px 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.meta{margin:16px 0 0;color:var(--quiet);font-size:.92rem}
+.play{border:1px solid var(--line2);border-radius:16px;overflow:hidden;background:#0b0b0d;box-shadow:0 30px 70px #0009}
+.shot{position:relative;aspect-ratio:16/9;background:radial-gradient(circle at 72% 30%,#f3d49a 0 3.2%,#f3d49a33 3.4% 9%,transparent 22%),linear-gradient(#1a2036 0,#3a3046 42%,#7a5138 62%,#1c1514 62.4%);overflow:hidden}
+.shot svg{position:absolute;inset:0;width:100%;height:100%}
+.say{position:absolute;inset-inline:6%;bottom:8%;background:#0b0b0ddd;border:1px solid var(--line);border-radius:10px;padding:10px 16px 12px;min-height:5.6em}
+.say b{display:block;color:var(--gold);font-size:.86rem}.say p{margin:0;font-size:clamp(.95rem,1.9vw,1.14rem);line-height:1.6;transition:opacity .35s}
+.say.off p,.say.off b{opacity:0}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.bar span{color:var(--quiet);font-size:.92rem}.bar .btn{min-height:44px;padding:6px 18px}
+
+/* التنزيل */
+.pick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:6px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.pick button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;background:none;border:0;border-radius:11px;color:var(--quiet);cursor:pointer;font-weight:600}
+.pick button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.pick button:hover{color:var(--bone)}.pick button[aria-selected=true]{background:var(--card2);color:var(--gold);box-shadow:inset 0 0 0 1px var(--line2)}
+.panel{display:grid;grid-template-columns:1.15fr 1fr;gap:48px;border:1px solid var(--line);border-radius:16px;background:var(--card);margin-top:12px;padding:36px}
+.panel h3{font-size:1.45rem;line-height:1.5}.panel .what{list-style:none;margin:14px 0 26px;padding:0;color:var(--quiet)}
+.panel .what li{padding-block:7px;padding-inline-start:26px;position:relative}.panel .what li::before{content:"";position:absolute;inset-inline-start:2px;top:1.15em;width:9px;height:5px;border:solid var(--gold);border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.panel .facts{color:var(--quiet);font-size:.92rem;margin:14px 0 0}
+.how{border-inline-start:1px solid var(--line);padding-inline-start:40px}.how h4{margin:0 0 10px;font-size:1.02rem}
+.how ol{margin:0;padding-inline-start:22px;color:var(--quiet)}.how li{margin:8px 0;padding-inline-start:4px}.how li::marker{color:var(--gold);font-weight:600}.how li b{color:var(--bone);font-weight:600}.how bdi{color:var(--bone)}
+.qr{display:flex;align-items:center;gap:16px;margin-top:22px;color:var(--quiet);font-size:.92rem}.qr img{width:112px;height:112px;background:#fff;border-radius:10px;padding:6px;flex:none}
+
+/* وش يسوي */
+.does{margin:0;border-top:1px solid var(--line)}
+.does>div{display:grid;grid-template-columns:260px 1fr;gap:12px 48px;padding:30px 0;border-bottom:1px solid var(--line)}
+.does dt{font:600 1.3rem/1.6 var(--display)}.does dd{margin:0;color:var(--quiet)}.does dd p{margin:0 0 8px;max-width:64ch}.does dd p:last-child{margin:0}.does dd b{color:var(--bone);font-weight:600}
+.news{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;align-items:start}.news article{border:1px solid var(--line);border-radius:16px;padding:26px 28px;background:var(--card)}
+.news h3{font-size:1.15rem;display:flex;justify-content:space-between;gap:12px}.news h3 span{color:var(--gold);font-family:var(--body)}.news ul{margin:12px 0 0;padding-inline-start:20px;color:var(--quiet)}.news li{margin:6px 0}
+.search{width:100%;max-width:420px;margin:0 0 18px;background:var(--card);border:1px solid var(--line2);border-radius:12px;padding:12px 16px}
+.games{columns:2 280px;column-gap:56px;margin:0;padding:0;list-style:none}.games li{break-inside:avoid;display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}
+.games .name{font-weight:600}.games .state,.count{color:var(--quiet);font-size:.92rem;white-space:nowrap}.games .state.new{color:var(--gold)}
+.request{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:36px;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.request label{display:block;font-weight:600;margin:0 0 6px}.request input{width:100%;background:var(--night);border:1px solid var(--line2);border-radius:12px;padding:12px 14px;margin:0 0 18px}.request .hint,#repForm .hint{color:var(--quiet);font-size:.92rem;margin:-10px 0 18px}
+#reqMsg{min-height:1.6em;margin:12px 0 0;font-weight:600}#reqMsg.ok{color:#9bd3a0}#reqMsg.err{color:#ff9d88}
+details{border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:600;font-size:1.06rem;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:18px 0}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--gold);font-size:1.3rem;line-height:1.3}details[open] summary::after{content:"−"}details p{color:var(--quiet);margin:0 0 20px;max-width:70ch}
+footer{margin-top:88px;padding:32px 0 48px;color:var(--quiet);font-size:.92rem;display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-between;border-top:1px solid var(--line)}footer a{color:var(--quiet)}footer nav{display:flex;gap:22px;flex-wrap:wrap}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--quiet);margin-inline-end:8px}.dot.up{background:#7fc48a}.dot.down{background:#e8664f}
+.soon{min-height:100vh;display:grid;place-items:center;text-align:center;padding:40px}.soon img{width:min(260px,60vw)}.soon p{color:var(--quiet)}
+dialog{background:var(--card);color:var(--bone);border:1px solid var(--line2);border-radius:16px;width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 48px);overflow:auto;padding:28px}dialog h3{line-height:1.5}dialog::backdrop{background:#0009}dialog p{color:var(--quiet)}dialog textarea{display:block;width:100%;box-sizing:border-box;font:inherit;color:inherit;background:var(--night);border:1px solid var(--line2);border-radius:12px;padding:12px 14px;margin:8px 0 18px;resize:vertical}dialog .row{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:860px){.hero{grid-template-columns:1fr;gap:36px;padding-top:36px}.panel{grid-template-columns:1fr;gap:28px;padding:26px 22px}.how{border:0;border-top:1px solid var(--line);padding:24px 0 0}.request,.news{grid-template-columns:1fr}.request{padding:26px 22px}.does>div{grid-template-columns:1fr;gap:8px}section.wrap{padding-top:64px}footer{margin-top:64px}}
+@media(max-width:620px){.top nav a{display:none}.pick{grid-template-columns:1fr 1fr}.cta .btn,.panel .btn{width:100%}.wrap{padding-inline:18px}.qr{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.say p{transition:none}}
+footer nav a{display:inline-flex;align-items:center;min-height:44px}
+</style>
+</head>
+<body>
+<div id="notice" class="notice" hidden></div>
+
+<div id="soon" class="soon" hidden><div>
+  <img src="rylto.png" alt="RYLTO"><h1 data-t="soon_t">قريب</h1><p data-t="soon_p">نجهّز الموقع. البرنامج نفسه شغّال.</p>
+</div></div>
+
+<div id="site">
+<header class="wrap top">
+  <a class="brand" href="#"><img src="favicon.png" alt="">RYLTO</a>
+  <nav>
+    <a href="#download" data-t="nav_dl">التنزيل</a>
+    <a href="#features" data-t="nav_feat">وش يسوي</a>
+    <a href="#games" data-t="nav_games">الألعاب</a>
+    <a href="#faq" data-t="nav_faq">أسئلة</a>
+    <button class="lang" id="langBtn" type="button">English</button>
+  </nav>
+</header>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <h1 data-t="hero_t">اسمعها بلغتهم.<br><span>افهمها بلهجتك.</span></h1>
+    <p class="lead" data-t="hero_p">يترجم كلام اللعبة والفلم وأي نص على شاشتك للسعودي، وأنت تلعب أو تتفرج.</p>
+    <div class="cta">
+      <a class="btn primary" id="mainDl" href="#download"></a>
+      <a class="btn ghost" href="#download" data-t="all_dev">كل الأجهزة</a>
+    </div>
+    <p class="meta" data-t="hero_m">مجاني. وكل جهاز يشتغل لحاله، ما يحتاج كمبيوتر معه.</p>
+  </div>
+  <div class="play">
+    <div class="shot">
+      <svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 57 18 41l13 10 19-21 24 24 16-12 21 15 18-13 31 16v33H0z" fill="#241c22"/><path d="M0 66q40-9 80 0t80-2v26H0z" fill="#15100f"/><path d="M116 66V49l5-5 5 5v17zm12 0V43l7-7 7 7v23z" fill="#0f0b0b"/><path d="M119 54h3v4h-3zm14-4h4v5h-4z" fill="#efca89"/></svg>
+      <div class="say" id="say" aria-live="off"><b id="sayWho"></b><p id="sayText"></p></div>
+    </div>
+    <div class="bar"><span data-t="demo">هذي أصوات الدبلجة نفسها</span><button class="btn ghost" id="hear" type="button" data-t="hear">اسمع الصوت</button></div>
+  </div>
+</div>
+
+<section id="download" class="wrap">
+  <h2 data-t="dl_t">نزّله على جهازك</h2>
+  <p class="sub" data-t="dl_p">اختر جهازك ويطلع لك الملف وخطوات تركيبه.</p>
+  <div class="pick" id="pick" role="tablist"></div>
+  <div class="panel" id="panel" role="tabpanel" tabindex="-1"></div>
+</section>
+
+<section id="features" class="wrap">
+  <h2 data-t="feat_t">وش يسوي لك</h2>
+  <p class="sub" data-t="feat_p">الأسماء اللي بين قوسين هي الأجهزة اللي فيها الميزة.</p>
+  <dl class="does">
+    <div><dt data-t="f1">الألعاب</dt><dd>
+      <p data-t="f1a"><b>تعريب كامل:</b> القوائم والمهام والحوارات تصير عربية داخل اللعبة، وتبقى حتى لو سكّرت البرنامج. (الكمبيوتر)</p>
+      <p data-t="f1b"><b>ترجمة فوق اللعب:</b> أي لعبة ما لها تعريب يترجمها قدامك وأنت تلعب. (الكمبيوتر، والبلايستيشن من أندرويد والشاشة)</p>
+      <p data-t="f1d" data-min="1.0.9"><b>ترجمة أي تطبيق:</b> يترجم المكتوب على شاشتك في الألعاب والتطبيقات، إلا المحمية مثل نتفلكس. (أندرويد، الشاشة)</p>
+      <p data-t="f1c">ما يلمس ملفات ألعاب الأونلاين المحمية من الغش، عشان حسابك.</p></dd></div>
+    <div><dt data-t="f2">الأفلام والمقاطع</dt><dd>
+      <p data-t="f2a"><b>ترجمة الكلام لحظته:</b> يوتيوب والبث والأفلام والاجتماعات. (الكمبيوتر)</p>
+      <p data-t="f2b"><b>ملف ترجمة عربي</b> لأي فلم عندك. (الكمبيوتر، والآيفون إذا معك ملف ترجمة بلغة ثانية)</p></dd></div>
+    <div><dt data-t="f3">الدبلجة</dt><dd>
+      <p data-t="f3a"><b>صوت سعودي يقرأ لك الترجمة:</b> رجال وبنت، ولكل شخصية نبرتها. ينزل مرة وحدة (٤٩ ميجا) ويشتغل على جهازك. (الآيفون<span data-min="1.0.9">، أندرويد، الشاشة</span>)</p></dd></div>
+    <div><dt data-t="f4">الناس والصور</dt><dd>
+      <p data-t="f4a"><b>ترجمة مباشرة:</b> يتكلم قدامك بأي لغة وتقرا كلامه بالعربي وهو يتكلم، وترد عليه بلغته. (الآيفون<span data-min="1.0.9">، أندرويد</span>)</p>
+      <p data-t="f4b"><b>صوّرها ويترجمها:</b> قائمة مطعم أو لوحة أو شاشة التلفزيون. (الكمبيوتر، الآيفون<span data-min="1.0.9">، أندرويد</span>)</p></dd></div>
+  </dl>
+</section>
+
+<section id="news" class="wrap">
+  <h2 data-t="new_t">آخر التحديثات</h2><p class="sub" data-t="new_p">اللي تغيّر بآخر نسخة من كل تطبيق.</p>
+  <div class="news" id="newsList"></div>
+</section>
+
+<section id="games" class="wrap">
+  <h2 data-t="games_t">ألعاب صارت بالعربي</h2>
+  <p class="sub"><span data-t="games_p">معرّبة كاملة. وأي لعبة غيرها يترجمها البرنامج على الشاشة وأنت تلعب.</span> <span class="count" id="gamesCount"></span></p>
+  <input class="search" id="gameSearch" type="search" data-tp="search" placeholder="دوّر على لعبة" aria-label="دوّر على لعبة">
+  <ul class="games" id="gamesList"></ul>
+</section>
+
+<section id="request" class="wrap" hidden>
+  <div class="request">
+    <div><h2 data-t="req_t">ما لقيت لعبتك؟</h2>
+      <p class="sub" data-t="req_p">اطلبها هنا حتى لو ما عندك البرنامج. الأكثر طلب نعرّبه أول. ما نطلب اسمك ولا إيميلك.</p></div>
+    <form id="reqForm" novalidate>
+      <label for="reqName" data-t="req_name">اسم اللعبة</label>
+      <input id="reqName" name="name" required minlength="2" maxlength="80" autocomplete="off">
+      <label for="reqSteam" data-t="req_steam">رابطها في Steam (اختياري)</label>
+      <input id="reqSteam" name="steam" inputmode="url" dir="ltr" placeholder="https://store.steampowered.com/app/...">
+      <p class="hint" data-t="req_hint">الرابط يعرّفنا أي لعبة تقصد بالضبط.</p>
+      <div id="ts" style="margin:0 0 14px"></div>
+      <button class="btn primary" id="reqBtn" type="submit" data-t="req_send">أرسل الطلب</button>
+      <p id="reqMsg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<section id="faq" class="wrap">
+  <h2 data-t="faq_t">أسئلة</h2>
+  <details><summary data-t="q1">بكم؟</summary><p data-t="a1">مجاني، التنزيل والتعريب.</p></details>
+  <details><summary data-t="q7">لازم يكون عندي كمبيوتر؟</summary><p data-t="a7">لا. تطبيق الجوال كامل لحاله. وإذا عندك برنامج الكمبيوتر تقدر تربطهم من الإعدادات، وهذا اختيارك.</p></details>
+  <details><summary data-t="q2">يشتغل مع ألعاب الأونلاين؟</summary><p data-t="a2">البرنامج ما يعدّل ملفات الألعاب المحمية من الغش ولا الأونلاين، عشان ما ينحظر حسابك. استخدم فيها الترجمة على الشاشة بس.</p></details>
+  <details><summary data-t="q3">تحدّثت اللعبة، يروح التعريب؟</summary><p data-t="a3">البرنامج ينتبه للتحديث ويعرّب الجديد بس، واللي عرّبه قبل محفوظ.</p></details>
+  <details><summary data-t="q4">أقدر أرجّع اللعبة مثل ما كانت؟</summary><p data-t="a4">إيه، بزر واحد من البرنامج.</p></details>
+  <details><summary data-t="q8">ليش ويندوز أو جوالي يحذّرني وقت التثبيت؟</summary><p data-t="a8">لأن التطبيق ينزل من موقعنا مو من متجر. بويندوز اضغط «معلومات إضافية» ثم «تشغيل على أي حال». بأندرويد اسمح للمتصفح يثبّت التطبيقات. ونزّله من هالموقع بس.</p></details>
+  <details><summary data-t="q9">ليش الآيفون ما له تطبيق بالمتجر؟</summary><p data-t="a9">متجر آبل برسوم سنوية. النسخة هنا تنضاف لشاشتك الرئيسية من سفاري وتشتغل مثل التطبيق. البلايستيشن عن بُعد مو موجود فيها، موجود بأندرويد.</p></details>
+</section>
+</main>
+
+<div class="wrap"><footer>
+  <span>© <span id="yr"></span> RYLTO · Rayan H. Alshammari</span>
+  <span><span class="dot" id="statusDot"></span><span id="statusText" data-t="st_check">نشيّك على الخدمة…</span></span>
+  <nav><a id="srcLink" rel="noopener" hidden data-t="source">كود تطبيق أندرويد</a><a href="#report" id="repLink" data-t="rep_t">بلّغ عن مشكلة</a><a href="#privacy" id="privLink" data-t="privacy">الخصوصية</a></nav>
+</footer></div>
+</div>
+
+<dialog id="repDlg" aria-labelledby="repT">
+  <h3 id="repT" data-t="rep_t">بلّغ عن مشكلة</h3>
+  <form id="repForm" novalidate>
+    <label for="repText" data-t="rep_p">وش صار؟ اكتب جهازك واسم اللعبة إذا تعرفهم.</label>
+    <textarea id="repText" rows="5" maxlength="2000" required></textarea>
+    <p class="hint" data-t="rep_hint">يوصلنا نصك بس. لا تكتب كلمات سر.</p>
+    <p id="repMsg" role="status"></p>
+    <div class="row"><button class="btn primary" id="repBtn" type="submit" data-t="rep_send">أرسل البلاغ</button><button class="btn ghost" type="button" id="repOff" data-t="close">سكّر</button></div>
+  </form>
+</dialog>
+
+<dialog id="privDlg">
+  <h3 data-t="priv_t" tabindex="-1" autofocus style="outline:0">الخصوصية</h3>
+  <p data-t="priv_1"><b>وش ينرسل:</b> النص اللي تترجمه بس، بدون اسمك ولا إيميلك. يروح لخدمة ترجمة (Gemini أو ترجمة قوقل أو MyMemory)، وأحيانًا عن طريق خادمنا. هذي خدمات مجانية، وقوقل ممكن تستخدم النص عشان تحسّن خدماتها، فلا تترجم فيها شي خاص مثل أرقام بطاقاتك.</p>
+  <p data-t="priv_2"><b>وش يبقى بجهازك:</b> صورك ولقطات الشاشة، والكلام اللي فيها ينقرا داخل الجهاز. وآخر كلام اللعبة يبقى أسبوعين وتقدر تمسحه.</p>
+  <p data-t="priv_6"><b>الترجمة المباشرة والمايك:</b> الصوت يروح لقوقل عشان يترجمه، وقوقل ممكن تستخدمه عشان تحسّن خدماتها. ولو كانت الخدمة زحمة يمر بخادمنا أو بسماع جوالك (آبل أو قوقل). الصوت والكلام ما ينحفظون عندنا. قل للي قدامك إن جهازك يترجم كلامه.</p>
+  <p data-t="priv_3"><b>وش نحفظ:</b> ترجمة جمل الألعاب، عشان تطلع أسرع للي بعدك. ما نحفظ الجملة إلا إذا طلعت لأكثر من لاعب، وبدون ما نعرف مين، وتنحذف بعد ٩٠ يوم. المحادثات الخاصة والصور ما نحفظها. ونحفظ بعد رقم عشوائي لجهازك وبصمة مشفّرة لشبكتك، نعدّ فيها حد الترجمة اليومي وننظفها كل أسبوع.</p>
+  <p data-t="priv_7"><b>«وش فاتني؟» ومعنى الكلمة:</b> إذا ضغطتها ينرسل آخر كلام اللعبة أو الجملة لخادمنا وقوقل عشان الجواب، وما نحفظه.</p>
+  <p data-t="priv_4"><b>البلاغات وطلبات الألعاب:</b> نحفظ اللي تكتبه أنت، والجملة اللي تقول إن ترجمتها غلط. ومع طلب اللعبة بصمة مشفّرة للشبكة تمنع الإزعاج، مو عنوانك.</p>
+  <p data-t="priv_5">الموقع ما فيه كوكيز ولا أدوات تتبّع. وبرنامج الكمبيوتر فيه حساب ومزايا أكثر، وسياسته كاملة داخله.</p>
+  <form method="dialog"><button class="btn ghost" data-t="close">سكّر</button></form>
+</dialog>
+
+<script>
+"use strict";
+// ---- عنوان المشروع ومفتاحه العام (المفتاح يقرأ الإعدادات العامة بس) ----
+const SUPA = "https://ewpsvmajjezdomszoivt.supabase.co";
+const KEY = "sb_publishable_I3s1fEjnS3tq6FiY9cooRg__CiHXYZ7";
+const POW_ZEROS = 5;
+const TURNSTILE_SITEKEY = "";   // اختياري: مفتاح Cloudflare Turnstile (ومعه TURNSTILE_SECRET بالسيرفر)
+const FALLBACK_GAMES = [{name: "Police Chief Simulator"}];
+
+// ---- كل نسخة منشورة: غيّرها هنا مع كل تحديث. لو إعدادات السيرفر فيها رقم أعلى، يطلع رقم السيرفر ----
+const REL = {
+  pc: {v: "1.0.18", url: "https://github.com/RayH7/rhs-labs-site/releases/download/v1.0.18/RYLTO_1.0.18.zip", mb: 300},
+  android: {v: "1.0.10", url: "https://github.com/RayH7/rhs-console/raw/main/RHS-Console.apk", mb: 71, src: "https://github.com/RayH7/rhs-labs-site/releases/tag/v1.0.18"}
+};
+const SITE = "https://rayh7.github.io/rylto/";
+
+const EN = {
+  nav_dl:"Download", nav_feat:"What it does", nav_games:"Games", nav_faq:"FAQ",
+  hero_t:"Hear it in their language.<br><span>Get it in yours.</span>", hero_p:"RYLTO translates games, films and any text on your screen into Saudi Arabic while you play or watch.",
+  all_dev:"All devices", hero_m:"Free. Each app works on its own, no PC needed alongside it.", demo:"These are the real dubbing voices", hear:"Play the voice",
+  dl_t:"Get it on your device", dl_p:"Pick your device to see the file and how to install it.",
+  feat_t:"What it does", feat_p:"The devices that have each feature are in brackets.",
+  f1:"Games", f1a:"<b>Full Arabic:</b> menus, quests and dialogue turn Arabic inside the game, and stay that way with the app closed. (PC)",
+  f1b:"<b>Translation over the game:</b> any game with no Arabic is translated in front of you as you play. (PC, and PlayStation through Android or a TV)",
+  f1d:"<b>Any app translated:</b> it translates what is written on your screen in games and apps, except protected ones such as Netflix. (Android, TV)",
+  f1c:"It never touches the files of anti-cheat protected online games, to keep your account safe.",
+  f2:"Films and clips", f2a:"<b>Speech, as it is spoken:</b> YouTube, streams, films and meetings. (PC)", f2b:"<b>An Arabic subtitle file</b> for any film you have. (PC, and iPhone if you have subtitles in another language)",
+  f3:"Dubbing", f3a:"<b>A Saudi voice reads the translation to you:</b> a man and a girl, with a different tone for each character. One 49 MB download, then it runs on your device. (iPhone<span data-min=\"1.0.9\">, Android, TV</span>)",
+  f4:"People and pictures", f4a:"<b>Live translation:</b> someone speaks in any language and you read it in Arabic as they talk, then answer in theirs. (iPhone<span data-min=\"1.0.9\">, Android</span>)", f4b:"<b>Take a photo and it is translated:</b> a menu, a sign or a TV screen. (PC, iPhone<span data-min=\"1.0.9\">, Android</span>)",
+  new_t:"Latest updates", new_p:"What changed in the newest version of each app.",
+  games_t:"Games now in Arabic", games_p:"Fully arabized. Any other game is translated on screen while you play.", search:"Search a game",
+  req_t:"Your game is missing?", req_p:"Ask for it here, even without the app. The most requested games come first. We never ask for your name or e-mail.",
+  req_name:"Game name", req_steam:"Steam link (optional)", req_hint:"The link tells us exactly which game you mean.", req_send:"Send request",
+  faq_t:"FAQ", q1:"How much is it?", a1:"It is free, both the download and the Arabic.",
+  q7:"Do I need a PC?", a7:"No. The phone app is complete on its own. If you also have the PC app you can link them in settings, but you don't have to.",
+  q2:"Does it work with online games?", a2:"The app never changes files of online or anti-cheat protected games, so your account stays safe. Use only the on-screen translation there.",
+  q3:"Does the Arabic go away when the game updates?", a3:"The app notices the update and arabizes only what is new. What it already did is kept.",
+  q4:"Can I put the game back how it was?", a4:"Yes, with one button in the app.",
+  q8:"Why does Windows or my phone warn me when installing?", a8:"Because the app comes from our website and not a store. On Windows, click “More info”, then “Run anyway”. On Android, allow your browser to install apps. Download it from this website only.",
+  q9:"Why is there no iPhone app in the App Store?", a9:"Apple charges a yearly fee for the store. The version here is added to your Home Screen from Safari and works like an app. PlayStation Remote Play is not in it, only on Android.",
+  source:"Android app source code", privacy:"Privacy", priv_t:"Privacy", close:"Close",
+  priv_1:"<b>What is sent:</b> only the text you translate, without your name or e-mail. It goes to a translation service (Gemini, Google Translate or MyMemory), sometimes through our server. These are free services and Google may use the text to improve its products, so do not translate private things there, such as card numbers.",
+  priv_2:"<b>What stays on your device:</b> your photos and screenshots. The words in them are read on the device.",
+  priv_6:"<b>Live translation and the microphone:</b> the sound goes to Google to be translated, and Google may use it to improve its products. When that service is busy it passes through our server, or your phone's own recogniser (Apple or Google) is used. We keep neither the sound nor the words. Tell the person in front of you that your device is translating.",
+  priv_3:"<b>What we keep:</b> translations of game lines, so they appear faster for the next player. A line is kept only if more than one player saw it, without knowing who, and is deleted after 90 days. Private chats and photos are not kept. We also keep a random number for your device and a hashed fingerprint of your network to count the daily translation limit, and clear them weekly.",
+  priv_7:"<b>“What did I miss?” and a word’s meaning:</b> when you press them, the last lines of the game or that line go to our server and Google for the answer, and we do not keep them.",
+  priv_4:"<b>Reports and game requests:</b> we keep what you write, and the line you mark as wrong with its translation. A game request also has a hashed network fingerprint against spam, not your address.",
+  priv_5:"This website has no cookies and no trackers. The PC app has an account and more features, and its full policy is inside it.",
+  rep_t:"Report a problem", rep_p:"What happened? Add your device and the game's name if you can.", rep_hint:"Only your text is sent. Do not write passwords.", rep_send:"Send report",
+  rep_ok:"Thank you, we got it.", rep_short:"Write a few words about what happened.", rep_many:"You sent enough reports today. Thank you.", rep_no:"It was not sent. Try again in a minute.",
+  soon_t:"Coming soon", soon_p:"The website is being prepared. The app itself works now.",
+  st_check:"Checking the service…", st_up:"Service is running", st_down:"Service is busy right now",
+  sending:"Sending…", sent:"Thank you, your request was received.", e_name:"Type the game's name (2 letters or more).", e_limit:"You have sent enough requests today. Thank you.", e_closed:"Requests are paused right now.", e_other:"It did not go through. Try again in a minute.",
+  ready:"Ready", added:"New", none:"No matches.", dl:"Download for ", open:"Open on iPhone", ver:"Version", mb:"MB", how:"How to install", qr:"Open this page on your phone: point the camera here.", stop:"Stop"
+};
+const AR = {
+  st_up:"الخدمة شغّالة", st_down:"الخدمة مشغولة الحين",
+  sending:"نرسله…", sent:"وصلنا طلبك، شكرًا.", e_name:"اكتب اسم اللعبة (حرفين أو أكثر).", e_limit:"وصلنا منك طلبات كافية اليوم، شكرًا.", e_closed:"الطلبات موقّفة مؤقتًا.", e_other:"ما وصل الطلب. جرّب بعد دقيقة.",
+  rep_ok:"وصلنا بلاغك، مشكور.", rep_short:"اكتب لنا وش صار بكلمتين.", rep_many:"وصلتنا منك بلاغات كافية اليوم، مشكور.", rep_no:"ما وصل. جرّب بعد دقيقة.",
+  ready:"جاهزة", added:"جديدة", none:"ما لقينا اللعبة.", dl:"نزّله على ", open:"افتحه بالآيفون", ver:"النسخة", mb:"ميجا", how:"كيف تركّبه", qr:"افتح الصفحة بجوالك: وجّه الكاميرا هنا.", stop:"وقّف"
+};
+// كل جهاز: وش فيه وكيف يتركّب. min = يطلع بس إذا نسخة أندرويد المنشورة وصلت هالرقم
+const DEV = {
+  pc: {rel:"pc", icon:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+    ar:{n:"كمبيوتر", for:"الكمبيوتر", t:"برنامج الكمبيوتر", need:"ويندوز 10 أو 11",
+      what:["يعرّب ألعابك كاملة بضغطة","يترجم اللعبة والفلم والمقطع وأنت تتابع","يطلّع ملف ترجمة لأفلامك","يشتغل بدون نت بعد أول تشغيل"],
+      how:["نزّل الملف وفكّ ضغطه كامل.","افتح المجلد واضغط مرتين على <bdi>RYLTO.exe</bdi>.","لو طلعت لك شاشة زرقا، اضغط «معلومات إضافية» ثم «تشغيل على أي حال».","أول مرة ينزّل نماذج الصوت والترجمة لحاله، خلّه لين يخلص."]},
+    en:{n:"PC", for:"PC", t:"The PC app", need:"Windows 10 or 11",
+      what:["Turns your games fully Arabic in one click","Translates games, films and clips as you watch","Makes subtitle files for your films","Works offline after the first start"],
+      how:["Download the file and extract all of it.","Open the folder and double-click <bdi>RYLTO.exe</bdi>.","If a blue screen appears, click “More info”, then “Run anyway”.","On first start it downloads its speech and translation models. Let it finish."]}},
+  android: {rel:"android", qr:true, icon:'<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+    ar:{n:"أندرويد", for:"أندرويد", t:"جالكسي وهواوي وكل جوال أندرويد", need:"أندرويد 7 أو أحدث",
+      what:["تلعب بلايستيشن من جوالك والكلام بالعربي",{min:"1.0.9",t:"يترجم أي لعبة أو تطبيق على شاشة جوالك"},{min:"1.0.9",t:"ترجمة مباشرة: يتكلم قدامك بأي لغة وتقراه بالعربي"},{min:"1.0.9",t:"دبلجة بصوت سعودي، رجال أو بنت"},{min:"1.0.9",t:"يعرض اللعبة والعربي على شاشة التلفزيون"},"كامل لحاله، ما يحتاج كمبيوتر"],
+      how:["اضغط زر التنزيل من جوالك.","افتح الملف بعد ما ينزل، ولو طلب إذن التثبيت اسمح للمتصفح.","لو نبّهك Play Protect، اضغط «تثبيت على أي حال».","بهواوي نفس الخطوات، وما يحتاج خدمات قوقل."]},
+    en:{n:"Android", for:"Android", t:"Galaxy, Huawei and any Android phone", need:"Android 7 or newer",
+      what:["Play PlayStation from your phone with Arabic text",{min:"1.0.9",t:"Translates any game or app on your phone's screen"},{min:"1.0.9",t:"Live translation: someone speaks any language, you read it in Arabic"},{min:"1.0.9",t:"Dubbing in a Saudi voice, a man or a girl"},{min:"1.0.9",t:"Shows the game and the Arabic on your TV"},"Complete on its own, no PC needed"],
+      how:["Press the download button on your phone.","Open the file when it finishes. If asked, allow your browser to install apps.","If Play Protect warns you, choose “Install anyway”.","The steps are the same on Huawei, and it needs no Google services."]}},
+  iphone: {url:"pocket/", qr:true, icon:'<rect x="6" y="2.5" width="12" height="19" rx="3.5"/><path d="M10.5 5h3"/>',
+    ar:{n:"آيفون", for:"الآيفون", t:"RYLTO للآيفون والآيباد", need:"iOS 16.4 أو أحدث، من سفاري",
+      what:["تصوّر أي نص ويطلع لك بالعربي","ترجمة مباشرة: يتكلم قدامك بأي لغة وتقراه بالعربي","يترجم ملفات الترجمة لأفلامك","دبلجة بصوت سعودي، رجال أو بنت"],
+      how:["افتح هالصفحة من سفاري واضغط الزر.","اضغط زر المشاركة تحت.","اختر «إضافة إلى الشاشة الرئيسية».","افتحه من شاشتك مثل أي تطبيق."]},
+    en:{n:"iPhone", for:"iPhone", t:"RYLTO for iPhone and iPad", need:"iOS 16.4 or newer, in Safari",
+      what:["Take a photo of any text and read it in Arabic","Live translation: someone speaks any language, you read it in Arabic","Translates subtitle files for your films","Dubbing in a Saudi voice, a man or a girl"],
+      how:["Open this page in Safari and press the button.","Tap the Share button.","Choose “Add to Home Screen”.","Open it from your Home Screen like any app."]}},
+  tv: {rel:"android", icon:'<rect x="2.5" y="5" width="19" height="12.5" rx="2"/><path d="M8 21h8"/>',
+    ar:{n:"شاشة", for:"الشاشة", t:"شاشات أندرويد وقوقل", need:"Android TV أو Google TV",
+      what:[{min:"1.0.9",t:"البلايستيشن موصول بالشاشة؟ تلعب بيدك العادية، والعربي يطلع فوق اللعبة"},{min:"1.0.9",t:"البلايستيشن بغرفة ثانية؟ تلعبه على الشاشة من شبكة البيت بيد مربوطة بالشاشة"},{max:"1.0.9",t:"تلعب بلايستيشن على الشاشة نفسها والكلام بالعربي"},{min:"1.0.9",t:"يترجم التطبيقات الثانية على الشاشة، إلا المحمية مثل نتفلكس"},{min:"1.0.9",t:"دبلجة بصوت سعودي، رجال أو بنت"},{max:"1.0.9",t:"تتحكم بيد البلايستيشن أو يد ألعاب"},{min:"1.0.9",t:"شاشة سامسونج أو LG أو هواوي: ما تنزّل عليها شي، تطبيق أندرويد بجوالك يعرض لك عليها"},{max:"1.0.9",t:"شاشات سامسونج وLG ما لها تطبيق لحد الحين"}],
+      how:["نزّل برنامج <bdi>Downloader</bdi> من متجر الشاشة.","اكتب فيه الرقم <bdi>6692141</bdi> واضغط <bdi>Go</bdi>.","لو طلب إذن التثبيت، اسمح لـ <bdi>Downloader</bdi>.","افتح RYLTO وصوّر الكود اللي يطلع بجوالك، وتربط البلايستيشن من الجوال."]},
+    en:{n:"TV", for:"TV", t:"Android TV and Google TV", need:"Android TV or Google TV",
+      what:[{min:"1.0.9",t:"PlayStation plugged into the TV? Play with your own controller as always, with the Arabic over the game"},{min:"1.0.9",t:"PlayStation in another room? Play it on the TV over your home network, with a controller paired to the TV"},{max:"1.0.9",t:"Play PlayStation on the TV itself with Arabic text"},{min:"1.0.9",t:"Translates other apps on the TV, except protected ones such as Netflix"},{min:"1.0.9",t:"Dubbing in a Saudi voice, a man or a girl"},{max:"1.0.9",t:"Control it with a PlayStation or game controller"},{min:"1.0.9",t:"Samsung, LG or Huawei TV: nothing to install, the Android app on your phone shows it there"},{max:"1.0.9",t:"There is no app for Samsung and LG TVs yet"}],
+      how:["Install <bdi>Downloader</bdi> from the TV's store.","Type the number <bdi>6692141</bdi> in it and press <bdi>Go</bdi>.","If asked, allow <bdi>Downloader</bdi> to install apps.","Open RYLTO and scan its code with your phone. You link the PlayStation from the phone."]}}
+};
+const NEWS = {
+  pc: {rel:"pc", v:"1.0.18", ar:["«وش فاتني؟» يلخّص لك قصة اللعبة","اضغط الكلمة الإنجليزية ويطلع معناها","«الترجمة غلط» ترسلها لنا بضغطة ونصلحها للكل","شكل جديد للرئيسية والقوائم","ترجمة الشاشة أسرع، ولها اختصار إيقاف","الفلم يكمل من مكانه، والحلقة الجاية تتجهز لحالها","اللعبة تتعرّب أسرع","الدخول بدون كود"],
+    en:["“What did I miss?” sums up the game’s story","Click an English word for its meaning","“Wrong translation” sends the line to us, and we fix it for everyone","New home page and menus","Faster on-screen translation, with a stop shortcut","Films resume where you left off, and the next episode gets ready","Games are arabized faster","No entry code any more"]},
+  android: {rel:"android", v:"1.0.10", ar:["«وش فاتني؟» يلخّص لك قصة اللعبة","اضغط الكلمة الإنجليزية ويطلع معناها","«الترجمة غلط» ترسلها لنا بضغطة ونصلحها للكل","يضبط سرعته على جهازك لحاله","يترجم أي لعبة أو تطبيق على الشاشة","ترجمة مباشرة لكلام اللي قدامك","دبلجة بصوت سعودي","يعرض اللعبة على أي شاشة ذكية","ترجمة صورة من المعرض"],
+    en:["“What did I miss?” sums up the game’s story","Tap an English word for its meaning","“Wrong translation” sends the line to us, and we fix it for everyone","Sets its speed for your device by itself","Translates any game or app on the screen","Live translation of the person in front of you","Dubbing in a Saudi voice","Shows the game on any smart TV","Translates a picture from your gallery"]},
+  iphone: {ar:["«وش فاتني؟» يلخّص لك آخر كلام اللعبة","اضغط الكلمة الإنجليزية ويطلع معناها","ترجمة مباشرة لكلام اللي قدامك","دبلجة بصوت سعودي، رجال أو بنت","يقرا النص من الكاميرا داخل الجوال","يشتغل بدون نت بعد أول فتح"],
+    en:["“What did I miss?” sums up the last lines of the game","Tap an English word for its meaning","Live translation of the person in front of you","Dubbing in a Saudi voice, a man or a girl","Reads text from the camera on the phone itself","Works offline after the first open"]}
+};
+const SCENES = [
+  {who:["الحارس","Guard"], en:"The king returns at dawn. Find the sword before he does.", ar:"الملك بيرجع مع الفجر. لازم تلقى السيف قبله.", mp3:"say1.mp3"},
+  {who:["مايا","Maya"], en:"Watch out! The bridge is about to fall, go back!", ar:"انتبه! الجسر على وشك ينهار، ارجع بسرعة.", mp3:"say2.mp3"}
+];
+
+const $ = id => document.getElementById(id);
+const AR_TEXT = {};
+document.querySelectorAll("[data-t]").forEach(el => AR_TEXT[el.dataset.t] = el.innerHTML);
+let lang = "ar";
+try { if (localStorage.getItem("rhs_lang") === "en") lang = "en"; } catch (e) {}
+const t = k => lang === "en" ? (EN[k] || k) : (AR_TEXT[k] || AR[k] || k);
+const num = n => n.toLocaleString(lang === "en" ? "en" : "ar-SA-u-nu-latn");
+const newer = (a, b) => { const x = String(a).split(".").map(Number), y = String(b).split(".").map(Number); for (let i = 0; i < 4; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); return false; };
+const has = o => !(o.min && newer(o.min, REL.android.v)) && !(o.max && !newer(o.max, REL.android.v));
+
+// ---- الأجهزة ----
+const ua = navigator.userAgent;
+const mine = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) ? "iphone" : /Android/.test(ua) ? (/TV|BRAVIA|AFT|Shield/i.test(ua) || !/Mobile/.test(ua) && !navigator.maxTouchPoints ? "tv" : "android") : "pc";
+let dev = DEV[location.hash.slice(1)] ? location.hash.slice(1) : mine;
+const linkOf = k => DEV[k].url || REL[DEV[k].rel].url;
+function button(k){ const d = DEV[k], a = document.createElement("a"); a.className = "btn primary"; a.href = linkOf(k); a.textContent = k === "iphone" ? t("open") : t("dl") + d[lang].for; return a; }
+function renderDevices(){
+  $("pick").innerHTML = Object.keys(DEV).map(k => `<button type="button" role="tab" id="tab-${k}" aria-controls="panel" aria-selected="${k === dev}" tabindex="${k === dev ? 0 : -1}"><svg viewBox="0 0 24 24" aria-hidden="true">${DEV[k].icon}</svg>${DEV[k][lang].n}</button>`).join("");
+  const d = DEV[dev], x = d[lang], r = REL[d.rel], line = o => typeof o === "string" ? `<li>${o}</li>` : has(o) ? `<li>${o.t}</li>` : "";
+  $("panel").setAttribute("aria-labelledby", "tab-" + dev);
+  $("panel").innerHTML = `<div><h3>${x.t}</h3><ul class="what">${x.what.map(line).join("")}</ul><span id="slot"></span>
+    <p class="facts">${r ? `${t("ver")} ${r.v}${r.mb ? ` · ${num(r.mb)} ${t("mb")}` : ""} · ` : ""}${x.need}</p></div>
+    <div class="how"><h4>${t("how")}</h4><ol>${x.how.map(line).join("")}</ol>${d.qr && mine === "pc" ? `<div class="qr"><img alt="" src="${qrDataUrl(SITE + "#" + dev)}"><span>${t("qr")}</span></div>` : ""}</div>`;
+  $("slot").replaceWith(button(dev));
+  const m = $("mainDl"); m.href = linkOf(mine); m.textContent = button(mine).textContent;
+}
+$("pick").addEventListener("click", e => { const b = e.target.closest("button"); if (b) choose(b.id.slice(4)); });
+$("pick").addEventListener("keydown", e => {
+  const all = Object.keys(DEV), step = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (!step) return;
+  e.preventDefault(); choose(all[(all.indexOf(dev) + step * (lang === "en" ? 1 : -1) + all.length) % all.length]); $("tab-" + dev).focus();
+});
+function choose(k){ dev = k; renderDevices(); history.replaceState(null, "", "#" + k); }
+addEventListener("hashchange", () => { const k = location.hash.slice(1); if (DEV[k]) { dev = k; renderDevices(); $("download").scrollIntoView(); } });
+
+function renderNews(){
+  const rows = Object.keys(NEWS).filter(k => !NEWS[k].v || !newer(NEWS[k].v, REL[NEWS[k].rel].v));
+  $("newsList").innerHTML = rows.map(k => `<article><h3>${DEV[k][lang].n}<span>${NEWS[k].v || ""}</span></h3><ul>${NEWS[k][lang].map(s => `<li>${s}</li>`).join("")}</ul></article>`).join("");
+}
+
+// ---- المشهد: الإنجليزي ثم عربيه، والصوت بالزر ----
+let scene = 0, inArabic = false, clock = 0, playing = null;
+const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+function draw(){
+  const s = SCENES[scene]; $("sayWho").textContent = s.who[inArabic ? 0 : 1]; $("sayText").textContent = inArabic ? s.ar : s.en;
+  $("say").dir = inArabic ? "rtl" : "ltr"; $("say").lang = inArabic ? "ar" : "en";
+}
+function next(){ $("say").classList.add("off"); setTimeout(() => { if (playing) return; if (inArabic) scene = (scene + 1) % SCENES.length; inArabic = !inArabic; draw(); $("say").classList.remove("off"); }, 350); }
+function run(){ clearInterval(clock); if (!still) clock = setInterval(() => { if (!document.hidden && !playing) next(); }, 3200); }
+function hush(){ if (playing) playing.pause(); playing = null; $("hear").textContent = t("hear"); run(); }
+$("hear").onclick = () => {
+  if (playing) return hush();
+  clearInterval(clock); let i = 0;
+  const step = () => { if (i === SCENES.length) return hush(); scene = i++; inArabic = true; draw(); $("say").classList.remove("off");
+    playing = new Audio(SCENES[scene].mp3); playing.onended = step; playing.onerror = hush; playing.play().catch(hush); };
+  $("hear").textContent = t("stop"); step();
+};
+
+function applyLang(){
+  document.documentElement.lang = lang; document.documentElement.dir = lang === "en" ? "ltr" : "rtl";
+  document.querySelectorAll("[data-t]").forEach(el => el.innerHTML = t(el.dataset.t));
+  document.querySelectorAll("[data-tp]").forEach(el => { el.placeholder = t(el.dataset.tp); el.setAttribute("aria-label", t(el.dataset.tp)); });
+  $("langBtn").textContent = lang === "en" ? "العربية" : "English"; if (playing) $("hear").textContent = t("stop");
+  renderAll(); renderGames();
+}
+function renderAll(){
+  renderDevices(); renderNews();
+  document.querySelectorAll("[data-min]").forEach(el => el.hidden = !has({min: el.dataset.min}));
+  $("srcLink").hidden = !REL.android.src; $("srcLink").href = REL.android.src;
+}
+$("langBtn").onclick = () => { lang = lang === "en" ? "ar" : "en"; try { localStorage.setItem("rhs_lang", lang); } catch (e) {} applyLang(); };
+$("yr").textContent = new Date().getFullYear();
+
+// ---- اللي يجي من البرنامج (المؤسس يتحكم فيه من هناك) ----
+let GAMES = FALLBACK_GAMES.slice();
+async function rest(path){
+  const r = await fetch(SUPA + "/rest/v1/" + path, {headers: {apikey: KEY, Authorization: "Bearer " + KEY}});
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+}
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function renderGames(){
+  const normalize = x => String(x).normalize("NFKD").toLowerCase().replace(/[\u064b-\u065f\u0300-\u036fـ]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").trim();
+  const q = normalize($("gameSearch").value), weekAgo = Date.now() - 7 * 864e5;
+  const rows = GAMES.filter(g => !q || normalize(g.name).includes(q));
+  $("gamesList").innerHTML = rows.map(g => {
+    const fresh = g.at && Date.parse(g.at) > weekAgo;
+    return `<li><span class="name" dir="auto">${esc(g.name)}</span><span class="state${fresh ? " new" : ""}">${t(fresh ? "added" : "ready")}</span></li>`;
+  }).join("");
+  if (!rows.length) $("gamesList").textContent = t("none");
+  $("gamesCount").textContent = GAMES.length > 1 ? `(${num(GAMES.length)})` : "";
+  $("gameSearch").hidden = GAMES.length < 8;
+}
+$("gameSearch").addEventListener("input", renderGames);
+
+function safeUrl(u){ return /^https:\/\/[^\s"'<>]+$/.test(String(u || "")) ? u : ""; }
+
+async function load(){
+  const preview = location.hostname === "localhost" && new URLSearchParams(location.search).has("preview");
+  let cfg = null;
+  try { cfg = (await rest("site_config?id=eq.1&select=*"))[0] || null; setStatus(true); }
+  catch (e) { setStatus(false); }
+  if (cfg && !cfg.public && !preview){ $("site").hidden = true; $("soon").hidden = false; }
+  if (cfg && cfg.notice){ $("notice").textContent = cfg.notice; $("notice").hidden = false; }
+  if (cfg){
+    const pc = safeUrl(cfg.download_url), apk = safeUrl(cfg.apk_url), av = (apk.match(/(\d+\.\d+\.\d+)\.apk$/) || [])[1];
+    if (pc && cfg.version && newer(cfg.version, REL.pc.v)) REL.pc = {v: String(cfg.version), url: pc};
+    if (apk && av && newer(av, REL.android.v)) REL.android = {...REL.android, v: av, url: apk, mb: 0};
+    renderAll();
+    $("request").hidden = !cfg.requests_on;
+    const list = Array.isArray(cfg.games) ? cfg.games.filter(g => g && g.name) : [];
+    if (list.length) GAMES = list.map(g => ({name: String(g.name).slice(0, 120), at: g.at || ""}));
+  }
+  try {
+    const packs = await rest("game_packs?select=game_name,published_at&order=published_at.desc&limit=300");
+    const have = new Set(GAMES.map(g => String(g.name).toLowerCase()));
+    for (const p of packs) if (!have.has(String(p.game_name).toLowerCase())) GAMES.push({name: p.game_name, at: p.published_at});
+  } catch (e) {}
+  renderGames();
+}
+function setStatus(up){
+  $("statusDot").className = "dot " + (up ? "up" : "down");
+  const s = $("statusText"); s.dataset.t = up ? "st_up" : "st_down"; s.textContent = t(s.dataset.t);
+}
+// ---- بلّغ عن مشكلة: يطلع عندك بالبرنامج مع البلاغات ----
+$("repLink").onclick = e => { e.preventDefault(); $("repMsg").textContent = ""; $("repDlg").showModal(); };
+$("repOff").onclick = () => $("repDlg").close();
+$("repForm").onsubmit = async e => {
+  e.preventDefault();
+  const text = $("repText").value.trim(), say = k => $("repMsg").textContent = t(k), day = new Date().toDateString();
+  if (text.length < 5) return say("rep_short");
+  let sent = []; try { sent = JSON.parse(localStorage.getItem("rylto_reports") || "[]").filter(x => x === day); } catch (e) {}
+  if (sent.length >= 5) return say("rep_many");
+  $("repBtn").disabled = true; say("sending");
+  try {
+    const r = await fetch(SUPA + "/rest/v1/reports", {method: "POST", headers: {"Content-Type": "application/json", apikey: KEY, Authorization: "Bearer " + KEY, Prefer: "return=minimal"},
+      body: JSON.stringify({version: "web", body: "[الموقع] " + text})});
+    if (!r.ok) throw Error(r.status);
+    $("repText").value = ""; say("rep_ok");
+    try { localStorage.setItem("rylto_reports", JSON.stringify([...sent, day])); } catch (e) {}
+  } catch (e) { say("rep_no"); }
+  $("repBtn").disabled = false;
+};
+$("privLink").onclick = e => { e.preventDefault(); $("privDlg").showModal(); };
+
+// ---- request a game: a small proof of work instead of a captcha account ----
+async function sha256hex(s){
+  const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+  return [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+async function work(name){
+  const stamp = Date.now(), want = "0".repeat(POW_ZEROS);
+  for (let n = 0; n < 5e7; n++){
+    if ((await sha256hex(`${stamp}:${name}:${n}`)).startsWith(want)) return {stamp, nonce: String(n)};
+    if (n % 4000 === 0) await new Promise(r => setTimeout(r));
+  }
+  throw new Error("pow");
+}
+document.getElementById("reqForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const msg = document.getElementById("reqMsg"), btn = document.getElementById("reqBtn");
+  const name = document.getElementById("reqName").value.replace(/[\u0000-\u001f<>]/g, "").trim();
+  const steam = document.getElementById("reqSteam").value.trim();
+  if (name.length < 2 || name.length > 80){ msg.className = "err"; msg.textContent = t("e_name"); return; }
+  btn.disabled = true; msg.className = ""; msg.textContent = t("sending");
+  try {
+    const p = await work(name);
+    const r = await fetch(SUPA + "/functions/v1/site-request", {method: "POST",
+      headers: {"Content-Type": "application/json", apikey: KEY, Authorization: "Bearer " + KEY},
+      body: JSON.stringify({name, steam, nonce: p.nonce, stamp: p.stamp, turnstile: tsToken})});
+    const doc = await r.json().catch(() => ({}));
+    if (r.ok && doc.ok){ msg.className = "ok"; msg.textContent = t("sent"); e.target.reset(); }
+    else { msg.className = "err"; msg.textContent = t(doc.error === "limit" ? "e_limit" : doc.error === "closed" ? "e_closed" : doc.error === "name" ? "e_name" : "e_other"); }
+  } catch (err) { msg.className = "err"; msg.textContent = t("e_other"); }
+  btn.disabled = false;
+});
+
+// ---- optional Cloudflare Turnstile (loaded only when a site key is set) ----
+let tsToken = "";
+if (TURNSTILE_SITEKEY){
+  window.rhsTs = () => turnstile.render("#ts", {sitekey: TURNSTILE_SITEKEY, theme: "dark", callback: tok => { tsToken = tok; }});
+  const sc = document.createElement("script");
+  sc.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?onload=rhsTs&render=explicit"; sc.async = true;
+  document.head.appendChild(sc);
+}
+
+// ---- QR code (small, self-contained: byte mode, error level M, versions 1-10) ----
+function qrDataUrl(text){
+  const cvs = document.createElement("canvas"), m = qrMatrix(text), n = m.length, s = 6, q = 4;
+  cvs.width = cvs.height = (n + q * 2) * s;
+  const c = cvs.getContext("2d"); c.fillStyle = "#fff"; c.fillRect(0, 0, cvs.width, cvs.height); c.fillStyle = "#17110D";
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (m[y][x]) c.fillRect((x + q) * s, (y + q) * s, s, s);
+  return cvs.toDataURL("image/png");
+}
+function qrMatrix(text){
+  const data = [...new TextEncoder().encode(text)];
+  // [total codewords, ec per block, blocks] for level M, versions 1..10
+  const T = [[26,10,1],[44,16,1],[70,26,1],[100,18,2],[134,24,2],[172,16,4],[196,18,4],[242,22,4],[292,22,5],[346,26,5]];
+  let v = 0; while (v < 10){ const [tot, ec, bl] = T[v]; if (tot - ec * bl - 2 - (v >= 9 ? 1 : 0) >= data.length) break; v++; }
+  if (v >= 10) throw new Error("too long");
+  const [tot, ecn, blocks] = T[v], ver = v + 1, size = ver * 4 + 17, dataCw = tot - ecn * blocks;
+  const bits = []; const put = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+  put(4, 4); put(data.length, ver >= 10 ? 16 : 8); data.forEach(b => put(b, 8)); put(0, Math.min(4, dataCw * 8 - bits.length));
+  while (bits.length % 8) bits.push(0);
+  const cw = []; for (let i = 0; i < bits.length; i += 8) cw.push(parseInt(bits.slice(i, i + 8).join(""), 2));
+  for (let p = 0; cw.length < dataCw; p++) cw.push(p % 2 ? 0x11 : 0xEC);
+  const EXP = [], LOG = []; let x = 1; for (let i = 0; i < 255; i++){ EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 256) x ^= 0x11D; } for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+  const mul = (a, b) => a && b ? EXP[LOG[a] + LOG[b]] : 0;
+  let gen = [1]; for (let i = 0; i < ecn; i++){ const g = new Array(gen.length + 1).fill(0); gen.forEach((c, j) => { g[j] ^= c; g[j + 1] ^= mul(c, EXP[i]); }); gen = g; }
+  const ecOf = d => { const r = d.concat(new Array(ecn).fill(0)); for (let i = 0; i < d.length; i++){ const f = r[i]; if (f) gen.forEach((g, j) => r[i + j] ^= mul(g, f)); } return r.slice(d.length); };
+  const short = Math.floor(dataCw / blocks), longN = dataCw % blocks, dBlocks = [], eBlocks = [];
+  for (let b = 0, o = 0; b < blocks; b++){ const len = short + (b >= blocks - longN ? 1 : 0); const d = cw.slice(o, o + len); o += len; dBlocks.push(d); eBlocks.push(ecOf(d)); }
+  const final = []; for (let i = 0; i <= short; i++) dBlocks.forEach(d => { if (i < d.length) final.push(d[i]); });
+  for (let i = 0; i < ecn; i++) eBlocks.forEach(e => final.push(e[i]));
+  const M = Array.from({length: size}, () => new Array(size).fill(null)), F = Array.from({length: size}, () => new Array(size).fill(false));
+  const set = (r, c, val) => { M[r][c] = val; F[r][c] = true; };
+  const finder = (r, c) => { for (let i = -1; i <= 7; i++) for (let j = -1; j <= 7; j++){ const y = r + i, xx = c + j; if (y < 0 || xx < 0 || y >= size || xx >= size) continue;
+    set(y, xx, (i >= 0 && i <= 6 && (j === 0 || j === 6)) || (j >= 0 && j <= 6 && (i === 0 || i === 6)) || (i >= 2 && i <= 4 && j >= 2 && j <= 4)); } };
+  finder(0, 0); finder(0, size - 7); finder(size - 7, 0);
+  for (let i = 8; i < size - 8; i++){ set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+  const AL = [[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50]][v];
+  for (const r of AL) for (const c of AL){ if (F[r][c]) continue; for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) set(r + i, c + j, Math.max(Math.abs(i), Math.abs(j)) !== 1); }
+  for (let i = 0; i < 9; i++){ if (!F[8][i]) set(8, i, false); if (!F[i][8]) set(i, 8, false); }
+  for (let i = 0; i < 8; i++){ set(8, size - 1 - i, false); set(size - 1 - i, 8, false); }
+  set(size - 8, 8, true);
+  if (ver >= 7){ let rem = ver; for (let i = 0; i < 12; i++) rem = (rem << 1) ^ ((rem >> 11) * 0x1F25); const vb = (ver << 12) | rem;
+    for (let i = 0; i < 18; i++){ const b = (vb >> i) & 1, a = Math.floor(i / 3), c = size - 11 + i % 3; set(a, c, !!b); set(c, a, !!b); } }
+  const stream = []; final.forEach(b => { for (let i = 7; i >= 0; i--) stream.push((b >> i) & 1); });
+  let k = 0;
+  for (let col = size - 1; col > 0; col -= 2){ if (col === 6) col--; for (let i = 0; i < size; i++){ const up = ((size - 1 - col) >> 1) % 2 === 0;
+    const r = up ? size - 1 - i : i; for (const c of [col, col - 1]) if (!F[r][c]){ M[r][c] = !!(stream[k++] || 0); } } }
+  const masks = [(r,c)=>(r+c)%2===0,(r)=>r%2===0,(r,c)=>c%3===0,(r,c)=>(r+c)%3===0,(r,c)=>(Math.floor(r/2)+Math.floor(c/3))%2===0,(r,c)=>(r*c)%2+(r*c)%3===0,(r,c)=>((r*c)%2+(r*c)%3)%2===0,(r,c)=>((r+c)%2+(r*c)%3)%2===0];
+  const fmtBits = mk => { let d = (0 << 3) | mk, rem = d; for (let i = 0; i < 10; i++) rem = (rem << 1) ^ ((rem >> 9) * 0x537); return ((d << 10) | rem) ^ 0x5412; };
+  let best = null, bestScore = 1e9;
+  for (let mk = 0; mk < 8; mk++){
+    const G = M.map((row, r) => row.map((val, c) => F[r][c] ? val : val !== masks[mk](r, c)));
+    const fb = fmtBits(mk);
+    for (let i = 0; i < 15; i++){ const b = !!((fb >> i) & 1);
+      if (i < 6) G[i][8] = b; else if (i < 8) G[i + 1][8] = b; else G[size - 15 + i][8] = b;
+      if (i < 8) G[8][size - 1 - i] = b; else if (i < 9) G[8][15 - i - 1 + 1 - 1] = b; else G[8][15 - i - 1] = b; }
+    let score = 0; for (let r = 0; r < size; r++){ let run = 1; for (let c = 1; c < size; c++){ if (G[r][c] === G[r][c - 1]){ run++; if (run === 5) score += 3; else if (run > 5) score++; } else run = 1; } }
+    for (let c = 0; c < size; c++){ let run = 1; for (let r = 1; r < size; r++){ if (G[r][c] === G[r - 1][c]){ run++; if (run === 5) score += 3; else if (run > 5) score++; } else run = 1; } }
+    if (score < bestScore){ bestScore = score; best = G; }
+  }
+  return best;
+}
+
+applyLang(); draw(); run();
+load();
+</script>
+</body>
+</html>

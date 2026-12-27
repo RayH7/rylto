@@ -1,0 +1,9 @@
+RYLTO على الجوال: القطع المفتوحة اللي نستخدمها
+
+- PP-OCRv6 (det.onnx, rec.onnx, rec_dict.txt): PaddlePaddle, Apache License 2.0. https://github.com/PaddlePaddle/PaddleOCR
+- ONNX Runtime Web 1.31.1: Microsoft, MIT License. https://github.com/microsoft/onnxruntime
+- Tesseract.js 5.1.1: Apache License 2.0. https://github.com/naptha/tesseract.js
+- Noto Kufi Arabic: The Noto Project Authors, SIL Open Font License 1.1. https://openfontlicense.org
+- tiny-voca-neural-saudi (الصوت السعودي، ينزل من صفحة صاحبه لما تطلبه): oddadmix وMuhammed Nazeem، Apache-2.0. https://huggingface.co/oddadmix/tiny-voca-neural-saudi-code-switching
+- CATT (التشكيل قبل النطق): Abjad AI، Apache-2.0. https://github.com/abjadai/catt
+  الرخصة تمنع استخدامه بما يخالف النظام، أو لتقليد شخص حقيقي بدون إذنه، أو لنشر محتوى مولّد بدون توضيح إنه مولّد بالآلة.

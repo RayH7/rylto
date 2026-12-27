@@ -1,0 +1,22 @@
+<!doctype html>
+<html dir="rtl" lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101013"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; connect-src 'self' https://ewpsvmajjezdomszoivt.supabase.co wss://generativelanguage.googleapis.com https://translate.googleapis.com https://api.mymemory.translated.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; media-src 'self' blob: mediastream:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>RYLTO • ترجمة مباشرة</title><link rel="stylesheet" href="app.css"></head>
+<body class="live"><main>
+<header><a id="back" href="index.html" aria-label="رجوع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a><h1>ترجمة مباشرة</h1></header>
+<div class="set"><label>لغته<select id="lang"><option value="">تلقائي</option></select></label>
+<label>المكان<select id="near"><option value="normal">عادي</option><option value="near">زحمة، وهو قريب</option><option value="far">هادي، وهو بعيد</option></select></label></div>
+<p id="notice" dir="auto"></p>
+<div id="lines" role="log" aria-live="polite" tabindex="0"></div>
+<small id="heard" dir="auto"></small>
+<p id="state" role="status"></p><div id="meter" hidden><i></i></div>
+<div id="phrases" aria-label="جمل جاهزة"></div>
+<details><summary>جملي والخيارات</summary>
+<form id="addPhrase"><label>أضف جملة تكررها<input id="newPhrase" maxlength="120" autocomplete="off" placeholder="مثال: الدوام من ٨ إلى ٤"></label><button>أضفها</button></form><p>عشان تحذف جملة من جملك، اضغط عليها مطوّل.</p>
+<label class="check"><span>اعرض كلامه بلغته</span><input type="checkbox" role="switch" id="heardOn"></label><button id="wipe">امسح الشاشة</button></details>
+</main>
+<div id="controls"><button id="go" class="gold">ابدأ</button><button id="reply" aria-pressed="false"><span>رد عليه</span></button></div>
+<div id="guest" hidden><p id="guestText"></p><button id="guestOff">رجوع</button></div>
+<dialog id="ask"><h2>قبل تبدأ</h2><p>الصوت اللي يسمعه جهازك يروح لخدمة ترجمة مجانية من قوقل، وممكن تستخدمه عشان تحسّن خدماتها. الصوت ما ينحفظ عندنا ولا بجهازك، والكلام ينمسح إذا قفلت الصفحة.</p><p>قل للي قدامك إن جهازك يترجم كلامه، ووقّفها إذا جا كلام خاص مثل أرقام الهويات والبطاقات.</p><div class="pair"><button id="askNo">لا</button><button class="gold" id="askYes">فهمت، ابدأ</button></div></dialog>
+<script src="words.js"></script><script src="free.js"></script><script src="live.js"></script></body></html>
