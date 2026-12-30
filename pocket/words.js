@@ -15,10 +15,11 @@ function phrase(p){
 }
 function use(data){
   D=data;
-  for(const k of ["command","thisShe","di","dem","sure","will","iWill","mustNot","not","safe","pastFem","tanween","notSh","notAtAll","laqad","hal","qad","lam","lamCame","la","lan","sa","anAfter","femVerb","fWhat"])R[k]=rx(D[k],"g");
-  R.notFine=rx(D.notFine);R.pure=rx(D.pure);
+  for(const k of ["command","thisShe","di","dem","sure","will","iWill","mustNot","not","safe","pastFem","tanween","notSh","notAtAll","who","oftenNot","sheYou","laqad","hal","qad","lam","lamLong","lamAlef","lamCame","la","lan","sa","anAfter","femVerb","fWhat"])R[k]=rx(D[k],"g");
+  R.whoStarts=rx(D.whoStarts);R.saysYou=rx(D.saysYou,"i");R.saysOther=rx(D.saysOther,"i");R.sheYouTo=new Map(D.sheYouTo.map(r=>[r[0],r]));R.notFine=rx(D.notFine);R.pure=rx(D.pure);
   for(const k of ["tanweenKeep","statsWithNumber","statsCapitals"])sets[k]=new Set(D[k]);
   bad=D.bad.map(r=>[rx(r[0],"g"),r[1]]);deep=D.deep.map(r=>[rx(r[0],"g"),r[1]]);fem=D.fem.map(r=>[rx(r[0],"g"),r[1]]);
+  orders=D.orders.map(r=>[new RegExp(r[0],"i"),rx(r[1]),r[2]]);
   table=D.table.map(r=>({rx:phrase(r[0]),old:r[0],to:r[1],exact:r[2]}));
   wordRules=rx("(?<!"+W+")([وف]?)("+Object.keys(D.words).sort((a,b)=>b.length-a.length).map(esc).join("|")+")(?!"+W+")","g");
   inside=D.plain.map(r=>[rx(r[0],"gi"),r[1]]);
@@ -48,24 +49,43 @@ function past(m,a,who,root,plural,obj){
   if(obj&&v.endsWith("وا"))v=v.slice(0,-1);
   return a+"ما "+v+obj;
 }
+function whoOrFrom(text,source){
+  if(/[A-Za-z]{2}/.test(source)){
+    if(!/\bwho(?:'?s|m|ever|'?re)?\b/i.test(source))return text;
+    if([...text.matchAll(R.who)].length===1)return text.replace(R.who,"$1مين $2");
+  }
+  return text.replace(R.who,(m,a,b,at)=>R.whoStarts.test(text.slice(0,at))?a+"مين "+b:m);
+}
+function sheOrYou(text,source){
+  const you=R.saysYou.test(source);
+  if(!/[A-Za-z]{2}/.test(source)||you===R.saysOther.test(source))return text;
+  return text.replace(R.sheYou,(m,a,b)=>a+"ما "+R.sheYouTo.get(b)[you?2:1]);
+}
 function noEgyptianNot(text,source){
   const t=text.replace(R.notSh,(m,a,w)=>D.negOk.some(x=>(w+"ش").endsWith(x))?m:a+"ما "+w+(w.endsWith("و")?"ا":""));
   return /\bpure\b/i.test(source)?t:t.replace(R.notAtAll,"$1 أبد");
+}
+/* مهمة لعبة ترجع عنوان («العثور على…»): تنقال للاعب أمر. وكلمتين مثل «Open Map» زر، ويبقى مثل ما هو */
+let orders=[];
+function order(text,source){
+  const s=squeeze(source);if(s.split(" ").length<3)return text;
+  const o=orders.find(o=>o[0].test(s));return o?text.replace(o[1],o[2]):text;
 }
 function toSaudi(text,source=""){
   let t=squeeze(text);
   if(!arabic.test(t))return t;
   for(const [p,r] of fem)t=t.replace(p,r);
   t=t.replace(R.pastFem,"$1ي");
-  t=t.replace(R.tanween,(m,w)=>{const b=bare(w);return sets.tanweenKeep.has(lead(b)+"ا")||sets.tanweenKeep.has(b+"ا")?m:w});
-  t=noEgyptianNot(bare(t),source);
+  t=t.replace(R.tanween,(m,w)=>{const b=bare(w);return sets.tanweenKeep.has(b.replace(/^[وف]/,"")+"ا")||sets.tanweenKeep.has(b+"ا")?m:w});
+  t=sheOrYou(whoOrFrom(bare(t),source).replace(R.oftenNot,"غالبا "),source);
+  t=order(noEgyptianNot(t,source),source);
   t=t.replace(R.laqad,"$1").replace(R.qad,"").replace(R.hal,"");
   const gold=/\bgold/i.test(source);
   for(const row of table){
     if(gold&&row.old==="ذهب")continue;
     t=t.replace(row.rx,(m,a)=>row.exact&&m.slice(a.length)===row.exact?m:a+row.to);
   }
-  t=t.replace(R.lam,past).replace(R.lamCame,(m,w)=>"ما "+(w==="ي"?"جا":w==="ن"?"جينا":"جيت"));
+  t=t.replace(R.lamLong,past).replace(R.lamAlef,(m,a,who,root,p,o)=>past(m,a,who,"ا"+root,p,o)).replace(R.lam,past).replace(R.lamCame,(m,w)=>"ما "+(w==="ي"?"جا":w==="ن"?"جينا":"جيت"));
   t=t.split("إذا لم ").join("إذا ما ");
   t=t.replace(R.la,"$1ما ").replace(R.lan,"$1ما راح ");
   t=t.replace(R.sa,(m,a,b)=>{const w="س"+b;return D.saNot.some(x=>w.startsWith(x))||isName(w,source)?m:a+"راح "+b});
@@ -108,7 +128,7 @@ function fix(text){
 }
 const spoken=source=>{const s=source.trim();return s.split(/\s+/).length>=4||(s.includes(" ")&&/[.!?…,"”]$/.test(s))};
 /* كلام ينقال = سعودي، وكلمة قائمة = تبقى مثل ما هي بكل الألعاب */
-const line=(text,source)=>fix(spoken(source)?toSaudi(text,source):text);
+const line=(text,source)=>fix(spoken(source)?toSaudi(text,source):order(text,source));
 
 /* ---- HP / ATK / DEF … ---- */
 const upper=c=>c!==c.toLowerCase(),plain=s=>!/[^\x00-\x7f]/.test(s);

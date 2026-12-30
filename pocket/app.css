@@ -77,3 +77,21 @@ body:not([data-mode=off]) #lines:empty::before{content:"أول ما يتكلم �
 #controls{position:fixed;z-index:3;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:10px;padding:12px max(16px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom));background:#15161af2;border-top:1px solid var(--line)}#controls button{flex:1;max-width:310px;min-height:60px;font-size:18px}
 #guest{position:fixed;inset:0;z-index:4;padding:24px 20px calc(110px + env(safe-area-inset-bottom));background:#f7f3ea;color:#17140f;display:grid;place-items:center;text-align:center;overflow:auto}#guestText{color:#17140f;font-size:clamp(30px,8.4vw,60px);line-height:1.5;margin:0;overflow-wrap:anywhere}#guestOff{position:fixed;top:max(14px,env(safe-area-inset-top));right:16px;color:#17140f;background:#fff;border-color:#0003}
 @media(max-height:520px) and (orientation:landscape){.live main{max-width:none}.live header,#phrases{display:none}#lines{min-height:120px}#controls button{min-height:48px}}
+.flip>output,.flip>#guestText{transform:rotate(180deg)}#fullFlip{position:fixed;top:max(14px,env(safe-area-inset-top));right:14px}#guestFlip{position:fixed;top:max(14px,env(safe-area-inset-top));left:16px;color:#17140f;background:#fff;border-color:#0003}#langFind{width:100%;margin:0 0 10px}
+#faceOpen{width:100%;margin:0 0 8px;color:var(--gold);border-color:#f0ca8266}
+#face{position:fixed;inset:0;z-index:8;background:var(--ink);display:grid;grid-template-rows:minmax(0,1fr) auto minmax(0,1fr)}
+#face section{display:grid;grid-template-rows:minmax(0,1fr) auto auto;gap:6px;padding:14px max(16px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));text-align:center;min-height:0}
+#faceHim{transform:rotate(180deg);background:#f7f3ea;color:#17140f}#face output{display:block;overflow:auto;align-self:center;max-height:100%;font-size:clamp(22px,6.4vw,42px);line-height:1.5}#face small{min-height:1.6em;opacity:.75;font-size:14px;overflow-wrap:anywhere}
+#face section>button{min-height:62px;font-size:19px;width:100%;max-width:460px;justify-self:center}#himMic{background:#17140f;color:#f7f3ea}#face section>button.on{background:#a32c2c;color:#fff}
+#face .mid{display:flex;gap:8px;padding:6px 12px;justify-content:center;background:#15161a}#face .mid button{flex:1;max-width:170px;min-height:44px;padding:6px;font-size:14.5px}#face .mid button[aria-pressed=true]{background:none;color:var(--gold);border-color:#f0ca8266}
+@media(orientation:landscape) and (max-height:480px){#face section{grid-template-columns:1fr 200px;grid-template-rows:1fr auto;padding:8px 14px}#face section>output{grid-row:1/3}#face section>button{min-height:52px}}
+/* المظهر: سماء الليل وبطاقات لها عمق */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(#12131680,#121316d9 34%,var(--ink) 70%),url(night.webp) 100% 0/auto 62vh no-repeat}
+body{background:none}
+#hero{position:relative;padding:92px 20px 20px;border-color:#f0ca8259;background:linear-gradient(#0b0c1700 22%,#0b0c17d9 78%),url(night.webp) 30% 35%/cover #1b1530;box-shadow:inset 0 1px 0 #ffffff2e,0 24px 46px -22px #000}
+#hero h1{text-shadow:0 2px 12px #000}#hero p{text-shadow:0 1px 8px #000}
+.gold,button[aria-pressed=true]{box-shadow:inset 0 1px 0 #fff8,0 10px 22px -10px #e6b566a6}
+.card{background:linear-gradient(170deg,#23242bf2,#18191ef2);box-shadow:inset 0 1px 0 #ffffff17,0 18px 34px -22px #000}
+.tools button{background:linear-gradient(170deg,#26272ff2,#191a1ff2);box-shadow:inset 0 1px 0 #ffffff1c,0 12px 22px -14px #000}
+.tools svg{width:46px;height:46px;padding:10px;border-radius:14px;background:linear-gradient(160deg,#f0ca822e,#f0ca820d);box-shadow:inset 0 0 0 1px #f0ca8233}
+nav button[aria-pressed=true]{box-shadow:none}nav{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:#15161ad9}

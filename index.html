@@ -20,7 +20,8 @@
 :root{--night:#101013;--card:#17171b;--card2:#1f1f24;--line:#ffffff1c;--line2:#ffffff30;--gold:#efca89;--gold2:#d6a453;--bone:#fbf9f4;--quiet:#bdbab4;--display:"Reem Kufi",system-ui,sans-serif;--body:"IBM Plex Sans Arabic",system-ui,sans-serif}
 *{box-sizing:border-box}[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:20px}
-body{margin:0;background:radial-gradient(ellipse 60% 480px at 28% 260px,#33271566,transparent),var(--night);color:var(--bone);font:400 1.0625rem/1.75 var(--body);-webkit-font-smoothing:antialiased}
+body{margin:0;position:relative;background:var(--night);color:var(--bone);font:400 1.0625rem/1.75 var(--body);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:absolute;inset:0 0 auto;height:min(880px,100vh + 120px);z-index:-1;background:linear-gradient(#10101326,#1010134d 45%,var(--night)),url(night.webp) center top/cover no-repeat}html{background:var(--night)}body{isolation:isolate}
 a{color:var(--gold)}button,input,textarea{font:inherit;color:inherit}
 :is(a,button,input,summary):focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}
 .wrap{max-width:1080px;margin:0 auto;padding-inline:24px}
@@ -29,12 +30,12 @@ h1,h2,h3{font-family:var(--display);font-weight:600;margin:0}
 h2{font-size:clamp(1.7rem,3.4vw,2.3rem);line-height:1.4}
 .sub{color:var(--quiet);margin:6px 0 32px;max-width:60ch}
 .top{display:flex;align-items:center;justify-content:space-between;padding-block:18px;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--bone);font:700 .95rem Arial,sans-serif;letter-spacing:3px}.brand img{width:38px;height:38px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--bone);font:700 .95rem Arial,sans-serif;letter-spacing:3px}.brand img{width:38px;height:38px;border-radius:10px}
 .top nav{display:flex;gap:24px;align-items:center}.top nav a{color:var(--quiet);text-decoration:none;font-size:.95rem}.top nav a:hover{color:var(--bone)}
 .lang{background:none;border:1px solid var(--line);color:var(--quiet);border-radius:999px;padding:6px 14px;font-size:.85rem;cursor:pointer}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:12px;padding:10px 26px;font-weight:600;text-decoration:none;cursor:pointer;border:1px solid transparent}
-.btn.primary{background:linear-gradient(105deg,var(--gold2),#ffe0a7);color:#20180b}.btn.primary:hover{filter:brightness(1.07)}
-.btn.ghost{background:none;color:var(--bone);border-color:var(--line2)}.btn.ghost:hover{border-color:var(--gold)}
+.btn.primary{background:linear-gradient(105deg,var(--gold2),#ffe0a7);color:#20180b;box-shadow:inset 0 1px 0 #fff9,0 12px 28px -10px #d6a453a6}.btn.primary:hover{filter:brightness(1.07)}
+.btn.ghost{background:#10101399;color:var(--bone);border-color:var(--line2)}.btn.ghost:hover{border-color:var(--gold)}
 .notice{background:#7a5423;text-align:center;padding:10px 16px;font-size:.95rem}
 
 /* أول الصفحة: مشهد لعبة يتحول عربي */
@@ -44,9 +45,9 @@ h2{font-size:clamp(1.7rem,3.4vw,2.3rem);line-height:1.4}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .meta{margin:16px 0 0;color:var(--quiet);font-size:.92rem}
 .play{border:1px solid var(--line2);border-radius:16px;overflow:hidden;background:#0b0b0d;box-shadow:0 30px 70px #0009}
-.shot{position:relative;aspect-ratio:16/9;background:radial-gradient(circle at 72% 30%,#f3d49a 0 3.2%,#f3d49a33 3.4% 9%,transparent 22%),linear-gradient(#1a2036 0,#3a3046 42%,#7a5138 62%,#1c1514 62.4%);overflow:hidden}
-.shot svg{position:absolute;inset:0;width:100%;height:100%}
-.say{position:absolute;inset-inline:6%;bottom:8%;background:#0b0b0ddd;border:1px solid var(--line);border-radius:10px;padding:10px 16px 12px;min-height:5.6em}
+.shot{position:relative;aspect-ratio:16/9;background:#3a2a2c;overflow:hidden}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;transform:scale(1.12);transform-origin:60% 40%}
+.say{position:absolute;inset-inline:6%;bottom:8%;background:#0b0b0dcc;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid var(--line2);border-radius:12px;padding:10px 16px 12px;min-height:5.6em}
 .say b{display:block;color:var(--gold);font-size:.86rem}.say p{margin:0;font-size:clamp(.95rem,1.9vw,1.14rem);line-height:1.6;transition:opacity .35s}
 .say.off p,.say.off b{opacity:0}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
@@ -87,6 +88,12 @@ dialog{background:var(--card);color:var(--bone);border:1px solid var(--line2);bo
 @media(max-width:620px){.top nav a{display:none}.pick{grid-template-columns:1fr 1fr}.cta .btn,.panel .btn{width:100%}.wrap{padding-inline:18px}.qr{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.say p{transition:none}}
 footer nav a{display:inline-flex;align-items:center;min-height:44px}
+.ba{--at:50%;position:relative;aspect-ratio:16/9;border:1px solid var(--line2);border-radius:22px;overflow:hidden;background:var(--card)}.ba img{display:block;width:100%;height:100%;object-fit:cover}
+.ba .after{position:absolute;inset:0;clip-path:inset(0 0 0 var(--at))}.ba i{position:absolute;top:0;bottom:0;left:var(--at);width:3px;margin-left:-1.5px;background:var(--gold);pointer-events:none}
+.ba i::after{content:"\21C4";position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#20160a;font:600 20px/1 var(--body)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}.ba:focus-within{outline:2px solid var(--gold);outline-offset:3px}
+.panel,.pick{box-shadow:inset 0 1px 0 #ffffff14,0 24px 50px -28px #000}.ba{box-shadow:0 30px 60px -24px #000}
+@media(max-width:860px){body::before{background-position:0 0,0 0}}
 </style>
 </head>
 <body>
@@ -121,7 +128,7 @@ footer nav a{display:inline-flex;align-items:center;min-height:44px}
   </div>
   <div class="play">
     <div class="shot">
-      <svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 57 18 41l13 10 19-21 24 24 16-12 21 15 18-13 31 16v33H0z" fill="#241c22"/><path d="M0 66q40-9 80 0t80-2v26H0z" fill="#15100f"/><path d="M116 66V49l5-5 5 5v17zm12 0V43l7-7 7 7v23z" fill="#0f0b0b"/><path d="M119 54h3v4h-3zm14-4h4v5h-4z" fill="#efca89"/></svg>
+      <img src="scene.webp" width="960" height="540" alt="">
       <div class="say" id="say" aria-live="off"><b id="sayWho"></b><p id="sayText"></p></div>
     </div>
     <div class="bar"><span data-t="demo">هذي أصوات الدبلجة نفسها</span><button class="btn ghost" id="hear" type="button" data-t="hear">اسمع الصوت</button></div>
@@ -133,6 +140,14 @@ footer nav a{display:inline-flex;align-items:center;min-height:44px}
   <p class="sub" data-t="dl_p">اختر جهازك ويطلع لك الملف وخطوات تركيبه.</p>
   <div class="pick" id="pick" role="tablist"></div>
   <div class="panel" id="panel" role="tabpanel" tabindex="-1"></div>
+</section>
+
+<section id="look" class="wrap">
+  <h2 data-t="ba_t">قبل وبعد</h2>
+  <p class="sub" data-t="ba_p">مشهد رسمناه، وترجمه RYLTO بنفسه بدون ما نعدّل عليه. اسحب الخط وشوف الفرق.</p>
+  <div class="ba" id="ba" dir="ltr"><img src="before.webp" width="1280" height="720" loading="lazy" alt="Find the old watchtower. The gate closes at sunset. Take my lantern and run!">
+    <div class="after"><img src="after.webp" width="1280" height="720" loading="lazy" alt="دور على برج المراقبة القديم. تغلق البوابة عند غروب الشمس. خذ فانوسي واهرب!"></div>
+    <i></i><input id="baAt" type="range" min="0" max="100" value="50" aria-label="قبل وبعد"></div>
 </section>
 
 <section id="features" class="wrap">
@@ -245,7 +260,7 @@ const SITE = "https://rayh7.github.io/rylto/";
 const EN = {
   nav_dl:"Download", nav_feat:"What it does", nav_games:"Games", nav_faq:"FAQ",
   hero_t:"Hear it in their language.<br><span>Get it in yours.</span>", hero_p:"RYLTO translates games, films and any text on your screen into Saudi Arabic while you play or watch.",
-  all_dev:"All devices", hero_m:"Free. Each app works on its own, no PC needed alongside it.", demo:"These are the real dubbing voices", hear:"Play the voice",
+  all_dev:"All devices", hero_m:"Free. Each app works on its own, no PC needed alongside it.", ba_t:"Before and after", ba_p:"A scene we drew, translated by RYLTO itself with nothing touched up. Drag the line to compare.", demo:"These are the real dubbing voices", hear:"Play the voice",
   dl_t:"Get it on your device", dl_p:"Pick your device to see the file and how to install it.",
   feat_t:"What it does", feat_p:"The devices that have each feature are in brackets.",
   f1:"Games", f1a:"<b>Full Arabic:</b> menus, quests and dialogue turn Arabic inside the game, and stay that way with the app closed. (PC)",
@@ -474,6 +489,7 @@ $("repForm").onsubmit = async e => {
   $("repBtn").disabled = false;
 };
 $("privLink").onclick = e => { e.preventDefault(); $("privDlg").showModal(); };
+document.getElementById("baAt").oninput=e=>document.getElementById("ba").style.setProperty("--at",e.target.value+"%");
 
 // ---- request a game: a small proof of work instead of a captcha account ----
 async function sha256hex(s){

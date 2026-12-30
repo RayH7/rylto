@@ -39,7 +39,7 @@ const ask=(body,ms)=>{const stop=new AbortController(),t=setTimeout(()=>stop.abo
 const b64=pcm=>{const b=new Uint8Array(pcm.buffer);let s="";for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(s)};
 const HUSH=new Int16Array(1600);
 class Session{
-  constructor(target,on,nth,from){this.target=target;this.on=on;this.nth=nth;this.from=from;this.queue=[];this.ws=null;this.ready=false;this.opening=null;this.dead=false;this.idle=0}
+  constructor(target,on,nth,from){this.target=target;this.on=on;this.nth=nth;this.from=from;this.queue=[];this.ws=null;this.ready=false;this.opening=null;this.dead=false;this.idle=0;this.unheard=0}
   open(){return this.opening||=this.#open().catch(e=>{this.opening=null;throw e})}
   async #open(){
     const {url,setup}=await ask({target:this.target,nth:this.nth,from:this.from},8000);if(this.dead)throw Error("closed");
@@ -47,6 +47,7 @@ class Session{
       const ws=this.ws=new WebSocket(url),late=setTimeout(()=>{ws.close();no(Error("server"))},8000);ws.binaryType="arraybuffer";
       ws.onopen=()=>ws.send(JSON.stringify({setup}));
       ws.onmessage=e=>{
+        this.got=Date.now();this.unheard=0;
         let m;try{m=JSON.parse(typeof e.data==="string"?e.data:new TextDecoder().decode(e.data))}catch{return}
         if(m.setupComplete){clearTimeout(late);this.ready=true;for(const x of this.queue.splice(0))this.#send(x);ok()}
         const c=m.serverContent;
@@ -58,14 +59,16 @@ class Session{
       ws.onclose=()=>{clearTimeout(late);const was=this.ready;if(this.ws===ws){this.ready=false;this.opening=null;this.ws=null}no(Error("server"));if(was&&!this.dead)this.on.lost?.()};
     });
   }
-  #drop(){const ws=this.ws;this.ws=null;this.ready=false;this.opening=null;if(ws){ws.onclose=null;ws.close(1000)}}
+  #drop(){this.unheard=0;const ws=this.ws;this.ws=null;this.ready=false;this.opening=null;if(ws){ws.onclose=null;ws.close(1000)}}
   #send(pcm){this.ws.send(JSON.stringify({realtimeInput:pcm?{audio:{data:b64(pcm),mimeType:"audio/pcm;rate=16000"}}:{audioStreamEnd:true}}))}
-  audio(pcm){this.idle=0;clearInterval(this.tail);if(this.ready)this.#send(pcm);else{this.queue.push(pcm);if(this.queue.length>200)this.queue.shift()}return this.open()}
+  audio(pcm){this.idle=0;if(this.stuck()){this.#drop();this.on.lost?.()}clearInterval(this.tail);if(this.ready)this.#send(pcm);else{this.queue.push(pcm);if(this.queue.length>200)this.queue.shift()}return this.open()}
   /* المترجم يمشي مع الصوت خطوة خطوة: بدون ٣ ثواني سكوت بعد كلامه تنقص آخر كلمة */
   end(){
     if(!this.ready){for(let i=0;i<30;i++)this.queue.push(HUSH);this.queue.push(null);return}
     let n=30;clearInterval(this.tail);this.tail=setInterval(()=>{if(this.ready&&n-->0)return this.#send(HUSH);clearInterval(this.tail);if(this.ready)this.#send(null)},100);
   }
+  /* الخط يموت بصمت إذا تبدّل الواي فاي أو ضعف النت: نرسل وما يرجع شي. نفتح غيره بدل ما تعلق الصفحة */
+  stuck(){return this.ready&&(++this.unheard>150||(this.ws?.bufferedAmount||0)>640000)}
   tick(){if(this.ready&&++this.idle>900)this.#drop()}                     // دقيقة ونص بدون كلام: نقفلها، ومعها ما تنحرق الحصة
   close(){this.dead=true;clearInterval(this.tail);this.#drop();this.queue=[]}
 }
@@ -228,7 +231,7 @@ function connect(){
   const l=lang(target()),mine=turn;let all="",s;
   const on=mode==="reply"
     ?{text:t=>{if(s.at===0)rest=120000;all+=(s.at===2&&all?" ":"")+t;showGuest(all.trim(),l)},audio:d=>play(d),done:t=>sayDevice(t,l)}
-    :{text:t=>{if(s.at===0)rest=120000;if(s.at<2)return draft(t);addText(t);endLine()},heard:(t,c)=>{setFound(c);$("heard").textContent=($("heard").textContent+t).slice(-160)}};
+    :{text:t=>{losses=0;if(s.at===0)rest=120000;if(s.at<2)return draft(t);addText(t);endLine()},heard:(t,c)=>{setFound(c);$("heard").textContent=($("heard").textContent+t).slice(-160)}};
   on.broke=e=>{if(mine===turn)trouble(e,s)};on.lost=()=>{if(mine===turn&&++losses>2)trouble(Error("server"),s)};
   const to=mode==="reply"?l[0]:"ar",from=mode==="reply"?undefined:guest||undefined;s=level===2?new Clips(to,on,from):new Session(to,on,level,from);s.at=level;
   if(mode==="reply")reply=s;else sess=s;s.open().catch(on.broke);return s;
@@ -264,6 +267,8 @@ async function begin(what){
 }
 function stopAll(){sharpen();turn++;mode="off";closeMic();ear?.stop();ear=null;sess?.close();sess=null;reply?.close();reply=null;endLine();$("heard").textContent="";say("");draw();keepOn(false)}
 async function keepOn(on){try{if(on)awake=await navigator.wakeLock?.request("screen");else{await awake?.release();awake=null}}catch{}}
+function paintFlip(){const on=store.get("flip",false);$("guest").classList.toggle("flip",on);$("guestFlip").setAttribute("aria-pressed",String(on));$("guestFlip").textContent=on?"عدّلها لي":"اقلبها للي قدامي"}
+$("guestFlip").onclick=()=>{store.set("flip",!store.get("flip",false));paintFlip()};paintFlip();
 const guestOff=()=>{$("guest").hidden=true};
 function finishReply(){                                                    // نعطيه لحظة يكمل آخر كلمة قبل ما نرجع نسمع
   if(mode!=="reply")return;const s=reply;if(!s)return begin("listen");
