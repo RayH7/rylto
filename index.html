@@ -358,18 +358,27 @@ const has = o => !(o.min && newer(o.min, REL.android.v)) && !(o.max && !newer(o.
 
 // ---- الأجهزة ----
 const ua = navigator.userAgent;
-const mine = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) ? "iphone" : /Android/.test(ua) ? (/TV|BRAVIA|AFT|Shield/i.test(ua) || !/Mobile/.test(ua) && !navigator.maxTouchPoints ? "tv" : "android") : "pc";
+// شاشات LG وسامسونج وهواوي: ما تركّب عليها ملف أندرويد، يعرض لها تطبيق الجوال
+const castTv = !/Android/.test(ua) && /Web0S|webOS|Tizen|VIDAA|HbbTV|SMART-?TV/i.test(ua);
+const mine = castTv ? "tv" : /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) ? "iphone" : /Android/.test(ua) ? (/TV|BRAVIA|AFT|Shield/i.test(ua) || !/Mobile/.test(ua) && !navigator.maxTouchPoints ? "tv" : "android") : "pc";
+if (castTv) {
+  DEV.tv.url = "#download"; DEV.tv.rel = ""; DEV.tv.qr = "android";
+  Object.assign(DEV.tv.ar, {t: "شاشتك هذي", btn: "كيف أشغّله هنا؟", need: "جوال أندرويد على نفس الواي فاي", what: ["ما تنزّل شي على هالشاشة","تطبيق RYLTO بجوالك يعرض اللعبة وترجمتها عليها"],
+    how: ["صوّر الكود بجوالك الأندرويد ونزّل RYLTO.","افتحه بالجوال واضغط «على التلفزيون».","يطلع لك عنوان، اكتبه بمتصفح هالشاشة."]});
+  Object.assign(DEV.tv.en, {t: "This TV", btn: "How do I use it here?", need: "An Android phone on the same Wi-Fi", what: ["Nothing to install on this TV","The RYLTO app on your phone shows the game and its translation here"],
+    how: ["Scan the code with your Android phone and install RYLTO.","Open it on the phone and tap “On the TV”.","It shows an address. Type it in this TV’s browser."]});
+}
 let dev = DEV[location.hash.slice(1)] ? location.hash.slice(1) : mine;
 const linkOf = k => DEV[k].url || REL[DEV[k].rel].url;
-function button(k){ const d = DEV[k], a = document.createElement("a"); a.className = "btn primary"; a.href = linkOf(k); a.textContent = k === "iphone" ? t("open") : t("dl") + d[lang].for; return a; }
+function button(k){ const d = DEV[k], a = document.createElement("a"); a.className = "btn primary"; a.href = linkOf(k); a.textContent = d[lang].btn ? d[lang].btn : k === "iphone" ? t("open") : t("dl") + d[lang].for; return a; }
 function renderDevices(){
   $("pick").innerHTML = Object.keys(DEV).map(k => `<button type="button" role="tab" id="tab-${k}" aria-controls="panel" aria-selected="${k === dev}" tabindex="${k === dev ? 0 : -1}"><svg viewBox="0 0 24 24" aria-hidden="true">${DEV[k].icon}</svg>${DEV[k][lang].n}</button>`).join("");
   const d = DEV[dev], x = d[lang], r = REL[d.rel], line = o => typeof o === "string" ? `<li>${o}</li>` : has(o) ? `<li>${o.t}</li>` : "";
   $("panel").setAttribute("aria-labelledby", "tab-" + dev);
   $("panel").innerHTML = `<div><h3>${x.t}</h3><ul class="what">${x.what.map(line).join("")}</ul><span id="slot"></span>
     <p class="facts">${r ? `${t("ver")} ${r.v}${r.mb ? ` · ${num(r.mb)} ${t("mb")}` : ""} · ` : ""}${x.need}</p></div>
-    <div class="how"><h4>${t("how")}</h4><ol>${x.how.map(line).join("")}</ol>${d.qr && mine === "pc" ? `<div class="qr"><img alt="" src="${qrDataUrl(SITE + "#" + dev)}"><span>${t("qr")}</span></div>` : ""}</div>`;
-  $("slot").replaceWith(button(dev));
+    <div class="how"><h4>${t("how")}</h4><ol>${x.how.map(line).join("")}</ol>${d.qr && (mine === "pc" || castTv) ? `<div class="qr"><img alt="" src="${qrDataUrl(SITE + "#" + (d.qr === "android" ? "android" : dev))}"><span>${t("qr")}</span></div>` : ""}</div>`;
+  if (castTv && dev === "tv") $("slot").remove(); else $("slot").replaceWith(button(dev));
   const m = $("mainDl"); m.href = linkOf(mine); m.textContent = button(mine).textContent;
 }
 $("pick").addEventListener("click", e => { const b = e.target.closest("button"); if (b) choose(b.id.slice(4)); });
